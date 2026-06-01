@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Josue Espinoza Cañari - Asesor Inmobiliario</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="brand">
+                <span class="brand-initials">JE</span>
+                <div class="brand-text">
+                    <span class="brand-name">Josue Espinoza Cañari</span>
+                    <span class="brand-tagline">Asesor Inmobiliario</span>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <a href="#propiedades">Propiedades</a>
+                <a href="#contacto">Contacto</a>
+                <a href="https://wa.me/59179532646" target="_blank" class="nav-whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-label">Bienes Raíces · La Paz, Bolivia</p>
+            <h1 class="hero-title">Encuentra tu <em>propiedad</em><br>ideal con nosotros</h1>
+            <p class="hero-sub">Departamentos en alquiler y venta con atención personalizada y profesional.</p>
+            <a href="#propiedades" class="hero-btn">Ver propiedades <i class="fas fa-arrow-down"></i></a>
+        </div>
+        <div class="hero-deco"></div>
+    </section>
+
+    <!-- FILTROS -->
+    <section class="filtros-section" id="propiedades">
+        <div class="container">
+            <div class="filtros-bar">
+                <div class="filtro-group">
+                    <label>Operación</label>
+                    <select id="filtroTipo" class="filtro-select">
+                        <option value="todos">Todos</option>
+                        <option value="alquiler">Alquiler</option>
+                        <option value="venta">Venta</option>
+                    </select>
+                </div>
+                <div class="filtro-group">
+                    <label>Precio máx. (BOB)</label>
+                    <input type="number" id="filtroPrecio" class="filtro-input" placeholder="Sin límite">
+                </div>
+                <div class="filtro-group">
+                    <label>Habitaciones</label>
+                    <select id="filtroHabitaciones" class="filtro-select">
+                        <option value="0">Cualquiera</option>
+                        <option value="1">1+</option>
+                        <option value="2">2+</option>
+                        <option value="3">3+</option>
+                        <option value="4">4+</option>
+                        <option value="5">5+</option>
+                    </select>
+                </div>
+                <button id="btnFiltrar" class="filtro-btn">
+                    <i class="fas fa-search"></i> Buscar
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROPIEDADES -->
+    <section class="propiedades-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Propiedades disponibles</h2>
+                <p id="contadorPropiedades" class="props-count">Cargando...</p>
+            </div>
+
+            <div class="layout-grid">
+                <!-- Cards -->
+                <div class="cards-grid" id="contenedorCasas">
+                    <div class="loading-state">
+                        <div class="spinner"></div>
+                        <p>Cargando propiedades...</p>
+                    </div>
+                </div>
+
+                <!-- Panel lateral -->
+                <aside class="panel-lateral">
+                    <div class="panel-seleccion">
+                        <h4><i class="fas fa-list-check"></i> Seleccionadas</h4>
+                        <div id="listaSeleccionadas" class="lista-seleccionadas">
+                            <p class="empty-msg">Ninguna propiedad seleccionada</p>
+                        </div>
+                        <div class="panel-stats">
+                            <div class="stat-row">
+                                <span>Propiedades:</span>
+                                <strong id="contadorSeleccion">0</strong>
+                            </div>
+                            <div class="stat-row">
+                                <span>Cantidad a pagar:</span>
+                                <input type="number" id="cantidadPagar" class="stat-input" min="0" value="0">
+                            </div>
+                            <div class="costo-box">
+                                <div>Costo por propiedad: <strong>2 BOB</strong></div>
+                                <div>Total: <strong><span id="totalPagar">0</span> BOB</strong></div>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORMULARIO -->
+    <section class="formulario-section" id="contacto">
+        <div class="container">
+            <div class="form-wrapper">
+                <div class="form-intro">
+                    <h2>Solicitar información</h2>
+                    <p>Complete el formulario y me comunicaré con usted a la brevedad posible para coordinar una visita.</p>
+                    <div class="contact-info">
+                        <a href="https://wa.me/59179532646" target="_blank"><i class="fab fa-whatsapp"></i> +591 79532646</a>
+                        <span><i class="fas fa-map-marker-alt"></i> La Paz, Bolivia</span>
+                    </div>
+                </div>
+
+                <form id="formContacto" class="contact-form" novalidate>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="contactoNombre">Nombre completo <span>*</span></label>
+                            <input type="text" id="contactoNombre" required placeholder="Ej: Juan Pérez">
+                        </div>
+                        <div class="form-group">
+                            <label for="contactoCelular">Celular <span>*</span></label>
+                            <input type="tel" id="contactoCelular" required placeholder="+591 7XXXXXXX">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactoCorreo">Correo electrónico <span>*</span></label>
+                        <input type="email" id="contactoCorreo" required placeholder="correo@ejemplo.com">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fechaVisita">Fecha de visita</label>
+                            <input type="text" id="fechaVisita" class="flatpickr" placeholder="Seleccione una fecha">
+                        </div>
+                        <div class="form-group">
+                            <label for="horarioVisita">Horario preferido</label>
+                            <select id="horarioVisita">
+                                <option value="">Seleccione un horario</option>
+                                <option>09:00 - 11:00</option>
+                                <option>11:00 - 13:00</option>
+                                <option>15:00 - 17:00</option>
+                                <option>17:00 - 19:00</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactoMensaje">Mensaje adicional</label>
+                        <textarea id="contactoMensaje" rows="3" placeholder="Escriba aquí cualquier consulta adicional..."></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-submit" id="btnSubmit">
+                            <span class="btn-text"><i class="fas fa-paper-plane"></i> Enviar solicitud</span>
+                            <span class="btn-loading" style="display:none"><i class="fas fa-spinner fa-spin"></i> Enviando...</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Éxito -->
+                <div id="alertaExito" class="alerta-exito" style="display:none">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>¡Solicitud enviada!</h3>
+                    <p>Pronto recibirá el QR de pago. Puede contactarme directamente por WhatsApp.</p>
+                    <a id="whatsappFinalBtn" href="#" target="_blank" class="btn-whatsapp">
+                        <i class="fab fa-whatsapp"></i> Contactar por WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <span class="brand-initials sm">JE</span>
+                <span>Josue Espinoza Cañari</span>
+            </div>
+            <p class="footer-copy">&copy; 2026 · Asesor Inmobiliario · La Paz, Bolivia</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/es.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
